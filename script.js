@@ -1,4 +1,6 @@
 const projects=[
+ {title:"Offline Field Data Collection App",status:"lab",cats:["conservation","mobile","frontend"],desc:"Offline-first PWA for wildlife sightings: GPS capture, IndexedDB queue, idempotent sync, Darwin Core export and sensitive-species coordinate protection.",meta:"Zero dependencies · synthetic demo data · 34/34 tests · GitHub repo pending",links:[]},
+ {title:"Secrets & Dependency Scanner",status:"lab",cats:["security","backend"],desc:"DevSecOps CLI: 19 rules for leaked secrets and risky dependencies, redacted findings, allowlist with expiry, baseline mode and CI exit codes.",meta:"Node.js built-ins · dirty fixture 26 findings, clean zero · 41/41 tests · GitHub repo pending",links:[]},
  {title:"Brand Identity Case Studies",status:"concept",cats:["branding","frontend"],desc:"Three concept identities — fintech for African SMEs, premium skincare, logistics — each with strategy, hand-built SVG logo system, palette, typography, voice and application mocks.",meta:"Concept work, labelled · WCAG AA contrast computed · 340/340 checks · GitHub repo pending",links:[]},
  {title:"Ad Account Audit Teardown",status:"lab",cats:["marketing","branding"],desc:"Audit engine over a fictional 90-day ad dataset: structure, tracking break, creative fatigue, budget waste and starved winners, with a 30-60-90 plan.",meta:"Synthetic data, labelled everywhere · 11 findings detected, clean control zero · 23/23 tests · GitHub repo pending",links:[]},
  {title:"SEO & Funnel Audit Tool",status:"lab",cats:["marketing","backend","frontend"],desc:"35-check single-page audit: SEO fundamentals plus conversion leaks (CTA, forms, trust, tracking, contact routes), scored with a prioritised quick-wins fix list.",meta:"Node.js built-ins · poor fixture 21/100 vs strong 98/100 · 31/31 tests · GitHub repo pending",links:[]},
@@ -21,17 +23,21 @@ const projects=[
  {title:"Outreach automation experiments",status:"lab",cats:["marketing","backend"],desc:"Public experiments in outreach and growth automation — the tooling side of running campaigns at volume without losing personalisation.",meta:"JavaScript · public repo · lab",links:[["GitHub","https://github.com/Ayomide987/outreach"]]}
 ];
 const wrap=document.getElementById('projects');
+const slug=t=>t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function render(f='all'){
  wrap.innerHTML=projects.filter(p=>f==='all'||p.cats.includes(f)).map(p=>`
-  <article>
+  <article id="project-${slug(p.title)}">
+    <img class="thumb" src="assets/projects/${slug(p.title)}.svg" alt="${p.title} — ${p.status} project card" width="800" height="450" loading="lazy">
     <span class="tag ${p.status.replace(' ','-')}">${p.status}</span>
     <h3>${p.title}</h3><p>${p.desc}</p><p class="meta">${p.meta}</p>
     ${p.links.length?`<div class="links">${p.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>`:''}
-  </article>`).join('');
+  </article>`).join('')||'<p class="sub">No projects in this track yet.</p>';
 }
 render();
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');render(b.dataset.filter);
-}));
-document.getElementById('year').textContent=new Date().getFullYear();
+function setFilter(f){
+ document.querySelectorAll('.filters button').forEach(x=>{const on=x.dataset.filter===f;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on);});
+ render(f);
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+document.querySelectorAll('[data-filter-link]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.filterLink)));
+const year=document.getElementById('year'); if(year) year.textContent=new Date().getFullYear();

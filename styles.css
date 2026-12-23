@@ -25,3 +25,28 @@ h2{font-size:clamp(1.7rem,3.5vw,2.5rem);margin:0 0 10px}h3{margin:.2em 0 .4em}
 .split{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}.split p{color:var(--muted)}.card ul{color:var(--muted);padding-left:20px}.note{font-size:.92rem}
 .contact{text-align:left}footer{padding:30px clamp(18px,5vw,64px);color:var(--muted);border-top:1px solid var(--line)}
 @media(max-width:760px){.nav nav{display:none}.split{grid-template-columns:1fr}.hero{padding-top:52px}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#180c00;font-weight:800;padding:10px 18px;border-radius:0 0 12px 0;z-index:50}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
+.badge{display:inline-flex;gap:9px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+.badge .dot{width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(53,217,154,.18)}
+.thumb{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;display:block}
+.grid article{transition:transform .18s ease,border-color .18s ease}
+.grid article:hover{transform:translateY(-3px);border-color:#33406e}
+.skills ul{color:var(--muted);padding-left:18px;margin:.4em 0}.skills li{margin:.45em 0}
+.skills a{color:var(--accent);font-weight:600;text-decoration:none}.skills a:hover{text-decoration:underline}
+.cases p strong{color:var(--text)}
+.queue li.done{border-color:#1e4d3a}.queue li.done strong::after{content:" ✓ built & tested";color:var(--good);font-size:.82rem}
+@media(max-width:760px){.nav{gap:12px}.btn.small{white-space:nowrap}h1{font-size:2.3rem}}
+/* CV page */
+.cv{max-width:860px;margin:auto;padding:36px clamp(18px,5vw,40px) 64px}
+.cv h1{font-size:2.4rem}.cv h2{font-size:1.35rem;margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.cv p,.cv li{color:var(--muted)}.cv strong{color:var(--text)}.cv a{color:var(--accent)}
+.cv .role{font-size:1.15rem;color:var(--accent);font-weight:700}
+@media print{
+ body{background:#fff;color:#111}.nav,.skip,.no-print{display:none!important}
+ .cv{padding:0;max-width:none}.cv h1{font-size:26pt}.cv h2{font-size:13pt;border-color:#999}
+ .cv p,.cv li{color:#222}.cv strong{color:#000}.cv a{color:#111;text-decoration:none}
+ .badge{border-color:#999;background:#fff;color:#111}
+ @page{margin:16mm}
+}

@@ -38,9 +38,20 @@ No invented clients, results, certifications or experience. If it is on this sit
 - **Ayanfe** — global couples app (in build, test MVP live)
 - **Wild Base / WBCN** — conservation network and app (in build)
 
+## Site structure
+
+- `index.html` — hero with availability + proof stats, eight tracks, filterable
+  gallery (22 projects, each with a designed thumbnail in `assets/projects/`),
+  evidence-linked skills matrix, four flagship case studies, lab list, about, contact
+- `cv.html` — print-friendly CV (browser print = clean PDF)
+- `assets/og-image.png` — 1200×630 social share image; `assets/favicon.svg`
+- SEO/meta, canonical, Open Graph/Twitter cards and Person JSON-LD in both pages;
+  zero dependencies, no CDN, no external fonts or images
+
 ## Lab queue
 
-Next projects, in order: secure REST API starter · SOC log triage dashboard ·
+All 12 labs are built and test-verified (657 automated checks passing)
+(offline field-data app) is the final build in the queue. In order: secure REST API starter · SOC log triage dashboard ·
 intentionally vulnerable app + fix report · email header/phishing analyser ·
 webhook relay · vulnerability scan report lab · UI design system ·
 SEO/funnel audit tool · ad account audit teardown · brand identity case studies ·
@@ -53,7 +64,7 @@ covering the problem, architecture, security decisions and lessons learned.
 
 - GitHub: https://github.com/Ayomide987
 - Agency: https://kingprimeunity.com
-- Base: Ibadan, Nigeria · EST hours available · relocation only with employer visa sponsorship
+- Base: Ibadan, Nigeria · remote worldwide, any timezone · relocation only with employer visa sponsorship
 
 ## Portfolio targets per discipline (48 pieces)
 
@@ -76,10 +87,8 @@ Alonge can explain without reading it.
 
 ## Also being added
 
-- CV / résumé page (web + downloadable PDF), tailored per role family
-- Individual case-study page per flagship project
-- Screenshots and short demo recordings per product
-- Skills matrix tied to evidence, not self-ratings alone
+- Tailored CV variants per role family (web CV + print-to-PDF done)
+- Short demo recordings per product (designed thumbnails done; live screenshots next)
 - GitHub profile README and pinned repositories per track
-- SEO/meta, contact route, and analytics
+- Analytics
 - Testimonials only from real clients/employers, with permission
