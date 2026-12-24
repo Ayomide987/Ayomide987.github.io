@@ -41,7 +41,7 @@ No invented clients, results, certifications or experience. If it is on this sit
 ## Site structure
 
 - `index.html` — hero with availability + proof stats, eight tracks, filterable
-  gallery (22 projects, each with a designed thumbnail in `assets/projects/`),
+  gallery (46 projects, each with a designed thumbnail in `assets/projects/`),
   evidence-linked skills matrix, four flagship case studies, lab list, about, contact
 - `cv.html` — print-friendly CV (browser print = clean PDF)
 - `assets/og-image.png` — 1200×630 social share image; `assets/favicon.svg`
@@ -50,7 +50,7 @@ No invented clients, results, certifications or experience. If it is on this sit
 
 ## Lab queue
 
-All 12 labs are built and test-verified (657 automated checks passing)
+All 36 labs are built and test-verified (1,338 automated checks passing)
 (offline field-data app) is the final build in the queue. In order: secure REST API starter · SOC log triage dashboard ·
 intentionally vulnerable app + fix report · email header/phishing analyser ·
 webhook relay · vulnerability scan report lab · UI design system ·

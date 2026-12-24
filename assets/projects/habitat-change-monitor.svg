@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Habitat Change Monitor">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15803d"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="690" cy="70" r="150" fill="#ffffff" opacity="0.08"/><circle cx="740" cy="390" r="190" fill="#ffffff" opacity="0.06"/>
+<rect x="48" y="42" width="150" height="34" rx="17" fill="#d97706"/><text x="123" y="65" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#ffffff">LAB</text>
+<text x="48" y="130" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="3" fill="#e2e8f0">CONSERVATION TECH</text>
+<text x="48" y="190" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="bold" fill="#ffffff"><tspan x="48" dy="0">Habitat Change Monitor</tspan></text>
+<text x="48" y="405" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#cbd5e1">Ayomide Titus Alonge · ayomide987.github.io</text>
+</svg>
