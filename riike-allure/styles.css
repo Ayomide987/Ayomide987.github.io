@@ -96,10 +96,10 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
 
 /* 3D rotating product ring */
 .showcase{background:radial-gradient(800px 420px at 50% 0%,#7a2b3d,var(--burgundy-deep));color:var(--gold-light);
-  padding:clamp(4rem,8vw,6.5rem) 1rem clamp(5rem,9vw,7.5rem);overflow:hidden;text-align:center}
+  padding:clamp(3.5rem,7vw,5.5rem) 1rem clamp(2.5rem,5vw,3.5rem);overflow:hidden;text-align:center}
 .showcase h2{color:var(--ivory)} .showcase h2 em{color:var(--gold-light)}
 .showcase .section-sub{color:#e8d5c4}
-.ring-stage{perspective:1600px;height:430px;display:grid;place-items:center;margin-top:1rem}
+.ring-stage{perspective:1600px;height:380px;display:grid;place-items:center;margin-top:1rem}
 .ring{position:relative;width:230px;height:300px;transform-style:preserve-3d;animation:spin 36s linear infinite}
 .ring-stage:hover .ring{animation-play-state:paused}
 @keyframes spin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
@@ -118,7 +118,7 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
 .ring figure:nth-child(8){transform:rotateY(315deg) translateZ(430px)}
 .ring-floor{width:min(640px,84vw);height:70px;margin:-46px auto 0;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(242,212,146,.4),transparent 65%);filter:blur(6px)}
-.showcase-note{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#d9bfa8;margin-top:1.6rem}
+.showcase-note{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#d9bfa8;margin-top:2.6rem;position:relative;z-index:3}
 
 /* collections — 3D flip tiles */
 .collections{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;perspective:1400px}
@@ -149,7 +149,7 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
 .toolbar input,.toolbar select{font-family:inherit;padding:.6rem 1rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
 .result-count{color:var(--muted);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin:1.4rem 0 .4rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:2rem 1.6rem;perspective:1400px}
-.card{background:transparent;transform-style:preserve-3d;will-change:transform}
+.card{background:transparent;transform-style:preserve-3d;will-change:transform;display:flex;flex-direction:column;height:100%}
 .card-art{position:relative;height:340px;border-radius:20px;overflow:hidden;background:var(--gold-pale);
   box-shadow:0 20px 44px rgba(61,17,29,.16);transform:translateZ(0)}
 .card-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -158,11 +158,11 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 55%);
   opacity:0;transition:opacity .3s}
 .card:hover .card-art::after{opacity:1}
-.card-body{padding:1.2rem .3rem 0;transform:translateZ(34px)}
+.card-body{padding:1.2rem .3rem 0;transform:translateZ(34px);display:flex;flex-direction:column;flex:1}
 .card-cat{text-transform:uppercase;letter-spacing:.3em;font-size:.66rem;color:var(--gold);font-weight:500}
 .card h3{font-size:1.55rem;margin:.35rem 0 .3rem}
 .card p{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
-.card-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.95rem}
+.card-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.95rem;margin-top:auto}
 .price{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600;color:var(--burgundy)}
 .add{background:var(--burgundy);color:var(--gold-light);border:0;border-radius:999px;padding:.62rem 1.5rem;cursor:pointer;
   font-family:inherit;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;transition:.25s;
@@ -194,7 +194,7 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
 .about-media{position:relative;perspective:1300px;min-height:540px}
-.about-logo{position:absolute;inset:0 18% 22% 0;width:82%;height:78%;object-fit:cover;border-radius:24px;
+.about-logo{position:absolute;inset:0 18% 22% 0;width:82%;height:78%;object-fit:contain;background:var(--burgundy);padding:2rem;border-radius:24px;
   box-shadow:var(--shadow);transform:rotateY(-8deg);transition:transform .8s}
 .about-media:hover .about-logo{transform:rotateY(0)}
 .about-photo{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;
@@ -229,7 +229,10 @@ h1 em,h2 em{font-style:italic;color:var(--burgundy-soft)}
 .steps p{color:var(--muted);margin:0}
 .faq{max-width:52rem;margin:3.5rem auto 0}
 .faq details{border-top:1px solid var(--line);padding:1.2rem .2rem}
-.faq summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--burgundy)}
+.faq summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--burgundy);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.6rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
 .faq p{color:var(--muted)}
 
 /* cta + footer */
@@ -309,3 +312,7 @@ footer .fine{font-size:.82rem;opacity:.75;max-width:40rem;margin:1.4rem auto 0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+.more-intro{text-align:center;color:var(--muted);margin:-1rem auto 1.8rem;max-width:34rem}
+.order{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.gallery figcaption{padding-top:1.4rem}

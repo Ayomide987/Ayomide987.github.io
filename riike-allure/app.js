@@ -38,7 +38,7 @@ function render(){
         <span class="card-cat">${p.cat}</span>
         <h3>${p.name}</h3><p>${p.blurb}</p>
         <div class="card-row">
-          <span class="price">${p.price?money(p.price):"Ask in DM"}</span>
+          <span class="price">${p.price?money(p.price):"Price on request"}</span>
           <button class="add" data-add="${p.id}" type="button">Add</button>
         </div>
       </div>
@@ -54,7 +54,7 @@ function renderCart(){
   const box=document.getElementById("cartItems");
   box.innerHTML=items.length?items.map(({p,qty})=>`
     <div class="cart-item">
-      <div><strong>${p.name}</strong><span>${p.price?money(p.price):"Price in DM"}</span>
+      <div><strong>${p.name}</strong><span>${p.price?money(p.price):"Price on request"}</span>
         <div class="qty">
           <button data-dec="${p.id}" type="button" aria-label="Reduce ${p.name}">−</button><span>${qty}</span>
           <button data-inc="${p.id}" type="button" aria-label="Increase ${p.name}">+</button>
