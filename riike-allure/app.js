@@ -110,3 +110,24 @@ document.getElementById("sendOrder").addEventListener("click",e=>{
 });
 
 render(); renderCart();
+
+// 3D tilt on product cards (follows the pointer, with a light glare)
+const finePointer=window.matchMedia("(pointer:fine)").matches;
+if(finePointer){
+  document.addEventListener("pointermove",e=>{
+    const card=e.target.closest(".card");
+    document.querySelectorAll(".card.tilting").forEach(c=>{
+      if(c!==card){c.classList.remove("tilting");c.style.transform="";}
+    });
+    if(!card) return;
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    card.classList.add("tilting");
+    card.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*12}deg) translateY(-6px)`;
+    card.style.setProperty("--mx",(x*100)+"%");
+    card.style.setProperty("--my",(y*100)+"%");
+  });
+  document.addEventListener("pointerleave",()=>{
+    document.querySelectorAll(".card.tilting").forEach(c=>{c.classList.remove("tilting");c.style.transform="";});
+  },true);
+}
