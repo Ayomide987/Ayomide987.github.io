@@ -1,26 +1,18 @@
 const PRODUCTS = [
-  {id:"phoenix", name:"Phoenix Statement Earring", cat:"earrings", price:2500, blurb:"A bold statement earring that finishes any outfit."},
-  {id:"sunny", name:"Sunny Statement Earring", cat:"earrings", price:2500, blurb:"Bright, joyful and made to be noticed."},
-  {id:"bloom", name:"Bloom Earring", cat:"earrings", price:3500, blurb:"Soft floral elegance for everyday wear."},
-  {id:"pandora", name:"Pandora Earrings", cat:"earrings", price:3500, blurb:"A classic pair with a polished, feminine finish."},
-  {id:"bow", name:"Bow Steel Earring", cat:"earrings", price:3500, blurb:"Sweet bow detail in a durable steel finish."},
-  {id:"mini-bloom", name:"Mini Bloom Steel Earring", cat:"earrings", price:3500, blurb:"The bloom you love, in a delicate mini size."},
-  {id:"pine-heart", name:"Pine Heart Earring", cat:"earrings", price:3500, blurb:"A heart with character — romantic, not ordinary."},
-  {id:"elixir", name:"Elixir Heart Ring", cat:"rings", price:3000, blurb:"A little heart for your hand, every day."},
-  {id:"helix", name:"Helix Drop Ring", cat:"rings", price:3000, blurb:"Sculptural drop design with modern edge."},
-  {id:"nova", name:"Nova Ring", cat:"rings", price:3000, blurb:"A star-bright ring that catches the light."},
-  {id:"continuum", name:"The Continuum Ring", cat:"rings", price:3000, blurb:"An endless loop — simple, symbolic, elegant."},
-  {id:"solis", name:"Solis Statement Ring", cat:"rings", price:3000, blurb:"Sun-inspired statement for confident hands."},
-  {id:"bangles", name:"Gold & Silver Bangle Collection", cat:"bangles", price:null, blurb:"Ornate openwork bangles in gold and silver tones. Ask for current styles."},
-  {id:"pendants", name:"Gold Heart Pendant Collection", cat:"pendants", price:null, blurb:"Textured, woven, ribbed and filigree hearts. Ask for current styles."},
+  {id:"woven-hearts", name:"Woven Hearts Earrings", cat:"earrings", price:3500, img:"assets/woven-hearts.jpg", blurb:"🎀 Woven gold hearts, perfect for everyday elegance."},
+  {id:"pine-heart", name:"Pine Heart Stainless Steel Earring", cat:"earrings", price:3500, img:"assets/pine-heart-1.jpg", blurb:"Perfect for everyday wear and elegance."},
+  {id:"everyday-heart", name:"Everyday Elegance Heart Earrings", cat:"earrings", price:3500, img:"assets/everyday-heart.jpg", blurb:"From the Everyday Elegance collection."},
+  {id:"everyday-shell", name:"Shell Heart Earrings", cat:"earrings", price:3500, img:"assets/everyday-shell.jpg", blurb:"Ribbed gold shell hearts that catch the light."},
+  {id:"cairo-bloom", name:"Cairo Bloom Set", cat:"sets", price:6000, img:"assets/cairo-bloom-1.jpg", blurb:"Gold bloom necklace and matching earrings."},
+  {id:"tropical", name:"Tropical Set", cat:"sets", price:5800, img:"assets/tropical-1.jpg", blurb:"A tropical gold set for sunny, confident days."},
+  {id:"ocean", name:"Ocean / Starfish Set", cat:"sets", price:6000, img:"assets/ocean-set.jpg", blurb:"Ocean-inspired gold set with starfish detail."},
+  {id:"leaf-set", name:"Leaf Pendant Set", cat:"sets", price:null, img:"assets/leaf-set.jpg", blurb:"Gold leaf pendant necklace with matching earrings. Ask for price."},
+  {id:"heart-link", name:"Heart Link Necklace", cat:"necklaces", price:null, img:"assets/heart-link.jpg", blurb:"Gold heart-link necklace. Ask for price."},
+  {id:"love-pendants", name:"LOVE Heart Pendants", cat:"necklaces", price:null, img:"assets/love-pendants.jpg", blurb:"Textured, woven, ribbed and filigree gold hearts. Ask for price."},
+  {id:"bangles", name:"Gold Bangles", cat:"bangles", price:null, img:"assets/bangles-stand.jpg", blurb:"Ornate gold and silver bangles — gorgeoussss. Ask for price."},
+  {id:"bangles-customer", name:"Bangles — Customer Cam", cat:"bangles", price:null, img:"assets/bangles-customer.jpg", blurb:"As worn by a Riike Allure customer. Could be yours too."},
 ];
 
-const ART = {
-  earrings:`<svg viewBox="0 0 120 120" fill="none" stroke="#b08a3c" stroke-width="4"><circle cx="38" cy="22" r="6"/><path d="M38 28v16"/><circle cx="38" cy="72" r="27"/><circle cx="82" cy="22" r="6"/><path d="M82 28v16"/><circle cx="82" cy="72" r="27"/></svg>`,
-  rings:`<svg viewBox="0 0 120 120" fill="none" stroke="#b08a3c" stroke-width="5"><circle cx="60" cy="72" r="32"/><path d="M60 18l16 20H44z" fill="#e8c87a" stroke="none"/><path d="M44 38h32"/></svg>`,
-  bangles:`<svg viewBox="0 0 120 120" fill="none" stroke="#b08a3c" stroke-width="5"><circle cx="48" cy="60" r="34"/><circle cx="72" cy="60" r="34" stroke="#c9a45c"/></svg>`,
-  pendants:`<svg viewBox="0 0 120 120" fill="none" stroke="#b08a3c" stroke-width="4"><path d="M18 8 Q60 78 102 8" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M60 62c-10-13-30-5-30 9 0 12 15 20 30 30 15-10 30-18 30-30 0-14-20-22-30-9z" stroke-width="5"/></svg>`,
-};
 
 const grid=document.getElementById("grid"), empty=document.getElementById("empty"),
   resultCount=document.getElementById("resultCount"), searchEl=document.getElementById("search"),
@@ -41,7 +33,7 @@ function render(){
   const list=visible();
   grid.innerHTML=list.map(p=>`
     <article class="card">
-      <div class="card-art art-${p.cat}">${ART[p.cat]}</div>
+      <div class="card-art"><img src="${p.img}" alt="${p.name} — Riike Allure" loading="lazy"></div>
       <div class="card-body">
         <span class="card-cat">${p.cat}</span>
         <h3>${p.name}</h3><p>${p.blurb}</p>
@@ -110,12 +102,11 @@ function orderMessage(){
 }
 document.getElementById("copyOrder").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(orderMessage());
-    document.getElementById("copyNote").textContent="Copied — paste it in your Instagram DM to @riike_allure.";
+    document.getElementById("copyNote").textContent="Copied — paste it on WhatsApp or in your Instagram DM to @riike_allure.";
   }catch{document.getElementById("copyNote").textContent=orderMessage();}
 });
-document.getElementById("sendOrder").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(orderMessage());}catch{}
-  toast("Order message copied — paste it in the DM");
+document.getElementById("sendOrder").addEventListener("click",e=>{
+  e.currentTarget.href="https://wa.me/2348132075402?text="+encodeURIComponent(orderMessage());
 });
 
 render(); renderCart();
