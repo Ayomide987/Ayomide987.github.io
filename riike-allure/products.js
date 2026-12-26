@@ -4,251 +4,329 @@ window.RIIKE_PRODUCTS = [
   "name": "Woven Hearts Earrings",
   "cat": "earrings",
   "price": 3500,
-  "img": "assets/woven-hearts.jpg"
+  "img": "assets/woven-hearts.jpg",
+  "variants": []
  },
  {
   "id": "pine-heart",
   "name": "Pine Heart Earrings",
   "cat": "earrings",
   "price": 3500,
-  "img": "assets/pine-heart-1.jpg"
+  "img": "assets/pine-heart-1.jpg",
+  "variants": []
  },
  {
   "id": "everyday-heart",
   "name": "Everyday Elegance Heart Earrings",
   "cat": "earrings",
   "price": 3500,
-  "img": "assets/everyday-heart.jpg"
+  "img": "assets/everyday-heart.jpg",
+  "variants": []
  },
  {
   "id": "shell-heart",
   "name": "Shell Heart Earrings",
   "cat": "earrings",
   "price": 3500,
-  "img": "assets/everyday-shell.jpg"
+  "img": "assets/everyday-shell.jpg",
+  "variants": []
  },
  {
   "id": "hammered-heart-earrings",
   "name": "Hammered Heart Earrings",
   "cat": "earrings",
   "price": null,
-  "img": "assets/hammered-heart-earrings-card.jpg"
+  "img": "assets/hammered-heart-earrings-card.jpg",
+  "variants": []
  },
  {
   "id": "bow-earrings",
   "name": "Bow Earrings",
   "cat": "earrings",
   "price": 3500,
-  "img": "assets/heart-bow-earrings-tray.jpg"
+  "img": "assets/heart-bow-earrings-tray.jpg",
+  "variants": []
  },
  {
   "id": "cairo-bloom",
-  "name": "Cairo Bloom Set",
+  "name": "Cairo Set",
   "cat": "sets",
-  "price": 6000,
-  "img": "assets/cairo-bloom-1.jpg"
+  "price": 5600,
+  "img": "assets/cairo-bloom-1.jpg",
+  "variants": [
+   "Bloom",
+   "Heart",
+   "Stargaze",
+   "Spiral Petal"
+  ]
  },
  {
   "id": "tropical",
-  "name": "Tropical Set",
+  "name": "Cherie Set",
   "cat": "sets",
-  "price": 5800,
-  "img": "assets/tropical-1.jpg"
+  "price": 5500,
+  "img": "assets/tropical-1.jpg",
+  "variants": [
+   "Tropical",
+   "Bloom",
+   "Phoenix",
+   "Butterfly"
+  ]
  },
  {
   "id": "ocean-starfish",
   "name": "Ocean Starfish Set",
   "cat": "sets",
   "price": 6000,
-  "img": "assets/ocean-set.jpg"
+  "img": "assets/ocean-set.jpg",
+  "variants": []
  },
  {
   "id": "leaf-set",
   "name": "Leaf Pendant Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/gold-leaf-set-ra-card.jpg"
+  "img": "assets/gold-leaf-set-ra-card.jpg",
+  "variants": []
  },
  {
   "id": "palm-leaf-set",
   "name": "Palm Leaf Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/gold-palm-set.jpg"
+  "img": "assets/gold-palm-set.jpg",
+  "variants": []
  },
  {
   "id": "shell-pearl-set",
-  "name": "Shell and Pearl Set",
+  "name": "Pearly Clam Set",
   "cat": "sets",
-  "price": null,
-  "img": "assets/shell-pearl-set.jpg"
+  "price": 5500,
+  "img": "assets/shell-pearl-set.jpg",
+  "variants": []
  },
  {
   "id": "pink-flower-set",
-  "name": "Pink Flower Set",
+  "name": "Mon Cherie Set",
   "cat": "sets",
-  "price": null,
-  "img": "assets/pink-flower-set.jpg"
+  "price": 5800,
+  "img": "assets/pink-flower-set.jpg",
+  "variants": [
+   "Petal",
+   "Little Bloom"
+  ]
  },
  {
   "id": "pink-lovers-heart-set",
-  "name": "Pink Lovers Heart Set",
+  "name": "Mon Cherie Set",
   "cat": "sets",
-  "price": null,
-  "img": "assets/pink-lovers-heart-set.jpg"
+  "price": 5800,
+  "img": "assets/pink-lovers-heart-set.jpg",
+  "variants": [
+   "Petal",
+   "Little Bloom"
+  ]
  },
  {
   "id": "molten-heart-set",
   "name": "Molten Heart Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/molten-heart-set.jpg"
+  "img": "assets/molten-heart-set.jpg",
+  "variants": []
  },
  {
   "id": "butterfly-set",
-  "name": "Gold Butterfly Set",
+  "name": "Cherie Set",
   "cat": "sets",
-  "price": null,
-  "img": "assets/gold-butterfly-set.jpg"
+  "price": 5500,
+  "img": "assets/gold-butterfly-set.jpg",
+  "variants": [
+   "Tropical",
+   "Bloom",
+   "Phoenix",
+   "Butterfly"
+  ]
  },
  {
   "id": "teal-square-set",
   "name": "Teal Square Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/teal-square-set.jpg"
+  "img": "assets/teal-square-set.jpg",
+  "variants": []
  },
  {
   "id": "flower-pearl-set",
-  "name": "Gold Flower Pearl Set",
+  "name": "Pearly Petal Set",
   "cat": "sets",
-  "price": null,
-  "img": "assets/gold-flower-pearl-set.jpg"
+  "price": 5500,
+  "img": "assets/gold-flower-pearl-set.jpg",
+  "variants": []
  },
  {
   "id": "textured-flower-set",
   "name": "Textured Flower Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/textured-flower-set.jpg"
+  "img": "assets/textured-flower-set.jpg",
+  "variants": []
  },
  {
   "id": "tritone-flower-set",
   "name": "Tritone Flower Set",
   "cat": "sets",
   "price": null,
-  "img": "assets/tritone-flower-set.jpg"
+  "img": "assets/tritone-flower-set.jpg",
+  "variants": []
  },
  {
   "id": "heart-link",
-  "name": "Heart Link Necklace",
+  "name": "Heart Link Dainty Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/heart-link-necklace-close.jpg"
+  "price": 3500,
+  "img": "assets/heart-link-necklace-close.jpg",
+  "variants": []
  },
  {
   "id": "love-pendants",
   "name": "LOVE Heart Pendants",
   "cat": "necklaces",
   "price": null,
-  "img": "assets/love-pendants.jpg"
+  "img": "assets/love-pendants.jpg",
+  "variants": []
  },
  {
   "id": "charm-heart-necklace",
-  "name": "Charm Heart Necklace",
+  "name": "Charm Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/charm-heart-necklaces.jpg"
+  "price": 8000,
+  "img": "assets/charm-heart-necklaces.jpg",
+  "variants": [
+   "Variant 1",
+   "Variant 2",
+   "Variant 3"
+  ]
  },
  {
   "id": "charm-flower-necklace",
-  "name": "Charm Flower Necklace",
+  "name": "Charm Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/charm-flower-necklace.jpg"
+  "price": 8000,
+  "img": "assets/charm-flower-necklace.jpg",
+  "variants": [
+   "Variant 1",
+   "Variant 2",
+   "Variant 3"
+  ]
  },
  {
   "id": "pearl-heart-necklace",
   "name": "Pearl Heart Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/pearl-heart-necklace.jpg"
+  "price": 7000,
+  "img": "assets/pearl-heart-necklace.jpg",
+  "variants": []
  },
  {
   "id": "layered-hearts-necklace",
-  "name": "Layered Hearts Necklace",
+  "name": "Heart Strings Layered Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/layered-hearts-necklace.jpg"
+  "price": 7500,
+  "img": "assets/layered-hearts-necklace.jpg",
+  "variants": []
  },
  {
   "id": "gold-bead-heart-necklace",
-  "name": "Gold Bead Heart Necklace",
+  "name": "Ball Dainty Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/gold-bead-heart-necklaces.jpg"
+  "price": 3500,
+  "img": "assets/gold-bead-heart-necklaces.jpg",
+  "variants": []
  },
  {
   "id": "pearl-chain-necklace",
-  "name": "Pearl and Chain Layered Necklace",
+  "name": "Pearly Charm Layered Necklace",
   "cat": "necklaces",
-  "price": null,
-  "img": "assets/pearl-chain-layered-necklace.jpg"
+  "price": 7500,
+  "img": "assets/pearl-chain-layered-necklace.jpg",
+  "variants": []
  },
  {
   "id": "clover-bangle",
-  "name": "Clover Bangle",
+  "name": "Colored Cleef Bracelet",
   "cat": "bangles",
-  "price": null,
-  "img": "assets/gold-clover-bangle.jpg"
+  "price": 5800,
+  "img": "assets/gold-clover-bangle.jpg",
+  "variants": [
+   "White",
+   "Pink",
+   "Red"
+  ]
  },
  {
   "id": "wave-bangle",
-  "name": "Wave Bangle",
+  "name": "Spiral Cartier",
   "cat": "bangles",
-  "price": null,
-  "img": "assets/gold-wave-bangle.jpg"
+  "price": 5000,
+  "img": "assets/gold-wave-bangle.jpg",
+  "variants": [
+   "Gold",
+   "Silver"
+  ]
  },
  {
   "id": "filigree-bangle",
-  "name": "Filigree Bangle",
+  "name": "The Ivy Bangle",
   "cat": "bangles",
-  "price": null,
-  "img": "assets/filigree-clover-bangles.jpg"
+  "price": 6200,
+  "img": "assets/filigree-clover-bangles.jpg",
+  "variants": [
+   "Gold",
+   "Silver"
+  ]
  },
  {
   "id": "enamel-bangles",
-  "name": "Red and White Enamel Bangles",
+  "name": "Colored Cartier Bracelet",
   "cat": "bangles",
-  "price": null,
-  "img": "assets/red-white-enamel-bangles.jpg"
+  "price": 4000,
+  "img": "assets/red-white-enamel-bangles.jpg",
+  "variants": [
+   "White",
+   "Red"
+  ]
  },
  {
   "id": "gold-bangles",
   "name": "Gold Bangles",
   "cat": "bangles",
   "price": null,
-  "img": "assets/bangles-stand.jpg"
+  "img": "assets/bangles-stand.jpg",
+  "variants": []
  },
  {
   "id": "spiral-ring",
   "name": "Spiral Ring",
   "cat": "rings",
   "price": null,
-  "img": "assets/gold-spiral-ring.jpg"
+  "img": "assets/gold-spiral-ring.jpg",
+  "variants": []
  },
  {
   "id": "droplet-ring",
   "name": "Droplet Ring",
   "cat": "rings",
   "price": null,
-  "img": "assets/gold-droplet-ring.jpg"
+  "img": "assets/gold-droplet-ring.jpg",
+  "variants": []
  },
  {
   "id": "statement-rings",
   "name": "Statement Rings",
   "cat": "rings",
   "price": null,
-  "img": "assets/gold-rings-on-hand.jpg"
+  "img": "assets/gold-rings-on-hand.jpg",
+  "variants": []
  }
 ];
