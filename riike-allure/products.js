@@ -117,7 +117,7 @@ window.RIIKE_PRODUCTS = [
   "name": "Cairo Set",
   "cat": "sets",
   "price": 5600,
-  "img": "assets/textured-flower-set.jpg",
+  "img": "assets/cairo-set-bloom.jpg",
   "variants": [
    "Bloom",
    "Heart",
