@@ -6,8 +6,14 @@ window.RIIKE_PRODUCTS = [
   "price": 5000,
   "img": "assets/gold-wave-bangle.jpg",
   "variants": [
-   "Gold",
-   "Silver"
+   {
+    "name": "Gold",
+    "img": "assets/gold-wave-bangle.jpg"
+   },
+   {
+    "name": "Silver",
+    "img": "assets/silver-wave-bangle.jpg"
+   }
   ]
  },
  {
@@ -17,9 +23,18 @@ window.RIIKE_PRODUCTS = [
   "price": 5800,
   "img": "assets/white-clover-bangle.jpg",
   "variants": [
-   "White",
-   "Pink",
-   "Red"
+   {
+    "name": "White",
+    "img": "assets/white-clover-bangle.jpg"
+   },
+   {
+    "name": "Pink",
+    "img": "assets/clover-bangles-colours.jpg"
+   },
+   {
+    "name": "Red",
+    "img": "assets/clover-bangles-row.jpg"
+   }
   ]
  },
  {
@@ -29,8 +44,14 @@ window.RIIKE_PRODUCTS = [
   "price": 6200,
   "img": "assets/filigree-clover-bangles.jpg",
   "variants": [
-   "Gold",
-   "Silver"
+   {
+    "name": "Gold",
+    "img": "assets/filigree-clover-bangles.jpg"
+   },
+   {
+    "name": "Silver",
+    "img": "assets/silver-filigree-bangle.jpg"
+   }
   ]
  },
  {
@@ -40,8 +61,14 @@ window.RIIKE_PRODUCTS = [
   "price": 4000,
   "img": "assets/red-white-enamel-bangles.jpg",
   "variants": [
-   "White",
-   "Red"
+   {
+    "name": "White",
+    "img": "assets/red-white-enamel-bangles.jpg"
+   },
+   {
+    "name": "Red",
+    "img": "assets/red-white-enamel-bangles.jpg"
+   }
   ]
  },
  {
@@ -59,9 +86,18 @@ window.RIIKE_PRODUCTS = [
   "price": 8000,
   "img": "assets/charm-heart-necklace-close.jpg",
   "variants": [
-   "Variant 1",
-   "Variant 2",
-   "Variant 3"
+   {
+    "name": "Variant 1",
+    "img": "assets/charm-heart-necklace-close.jpg"
+   },
+   {
+    "name": "Variant 2",
+    "img": "assets/charm-flower-necklace.jpg"
+   },
+   {
+    "name": "Variant 3",
+    "img": "assets/sun-heart-charm-necklace.jpg"
+   }
   ]
  },
  {
@@ -119,10 +155,22 @@ window.RIIKE_PRODUCTS = [
   "price": 5600,
   "img": "assets/cairo-set-bloom.jpg",
   "variants": [
-   "Bloom",
-   "Heart",
-   "Stargaze",
-   "Spiral Petal"
+   {
+    "name": "Bloom",
+    "img": "assets/cairo-set-bloom.jpg"
+   },
+   {
+    "name": "Heart",
+    "img": "assets/molten-heart-set.jpg"
+   },
+   {
+    "name": "Stargaze",
+    "img": "assets/starfish-set.jpg"
+   },
+   {
+    "name": "Spiral Petal",
+    "img": "assets/cairo-set-spiral-petal.jpg"
+   }
   ]
  },
  {
@@ -132,10 +180,22 @@ window.RIIKE_PRODUCTS = [
   "price": 5500,
   "img": "assets/gold-palm-set.jpg",
   "variants": [
-   "Tropical",
-   "Bloom",
-   "Phoenix",
-   "Butterfly"
+   {
+    "name": "Tropical",
+    "img": "assets/gold-palm-set.jpg"
+   },
+   {
+    "name": "Bloom",
+    "img": "assets/textured-flower-earrings.jpg"
+   },
+   {
+    "name": "Phoenix",
+    "img": "assets/gold-leaf-set-ra-card.jpg"
+   },
+   {
+    "name": "Butterfly",
+    "img": "assets/gold-butterfly-set.jpg"
+   }
   ]
  },
  {
@@ -145,8 +205,14 @@ window.RIIKE_PRODUCTS = [
   "price": 5800,
   "img": "assets/pink-flower-set.jpg",
   "variants": [
-   "Petal",
-   "Little Bloom"
+   {
+    "name": "Petal",
+    "img": "assets/pink-flower-set.jpg"
+   },
+   {
+    "name": "Little Bloom",
+    "img": "assets/tritone-flower-set.jpg"
+   }
   ]
  }
 ];

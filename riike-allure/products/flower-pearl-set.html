@@ -50,7 +50,7 @@
         <ul class="product-details"><li>Necklace and matching earrings</li><li>Gold tone with pearls</li><li>Flower design</li></ul>
         
         <div class="product-actions">
-          <a class="btn btn-gold" id="orderBtn" href="https://wa.me/2348132075402?text=Hello%20Riike%20Allure%21%20I%20would%20love%20to%20order%20the%20Pearly%20Petal%20Set%20%28%E2%82%A65%2C500%29.%20Please%20confirm%20availability%2C%20delivery%20and%20payment.%20Thank%20you%21" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-gold" id="orderBtn" href="https://wa.me/2348132075402?text=Hello%20Riike%20Allure%21%20I%20would%20love%20to%20order%20the%20Pearly%20Petal%20Set%20%28%E2%82%A65%2C500%29.%20Photo%3A%20https%3A//ayomide987.github.io/riike-allure/assets/gold-flower-pearl-set.jpg%20Please%20confirm%20availability%2C%20delivery%20and%20payment.%20Thank%20you%21" target="_blank" rel="noopener">Order on WhatsApp</a>
           <button class="btn btn-ghost" data-add="flower-pearl-set" type="button">Add to selection</button>
         </div>
         <p class="product-note">Based in Ibadan with nationwide delivery. Availability, payment and delivery are confirmed on WhatsApp before you pay.</p>
@@ -132,7 +132,7 @@
     var btn = document.getElementById("orderBtn");
     var main = document.getElementById("mainImg");
     if (!chips.length || !btn) return;
-    var base = "Hello Riike Allure! I would love to order the Pearly Petal Set (\u20a65,500). Please confirm availability, delivery and payment. Thank you!";
+    var base = "Hello Riike Allure! I would love to order the Pearly Petal Set (\u20a65,500). Photo: https://ayomide987.github.io/riike-allure/assets/gold-flower-pearl-set.jpg Please confirm availability, delivery and payment. Thank you!";
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         chips.forEach(function (c) {
@@ -143,7 +143,12 @@
         document.querySelectorAll(".thumb").forEach(function (t) {
           t.classList.toggle("active", t.dataset.src === chip.dataset.img);
         });
-        var text = base.replace(/Variant: [^.]+\./, "Variant: " + chip.dataset.variant + ".");
+        var text = base.replace(/Type: [^.]+\./, "Type: " + chip.dataset.variant + ".");
+        if (chip.dataset.img) {
+          var photo = "https://ayomide987.github.io/riike-allure/" +
+            chip.dataset.img.replace(/^(\.\.\/|\.\/)+/, "");
+          text = text.replace(/Photo: \S+/, "Photo: " + photo);
+        }
         btn.href = "https://wa.me/2348132075402?text=" + encodeURIComponent(text);
       });
     });

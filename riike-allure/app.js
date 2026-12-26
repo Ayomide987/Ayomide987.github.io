@@ -1,29 +1,95 @@
 // Riike Allure store: selection cart (localStorage, works on every page),
 // shop filter/search/sort, product gallery thumbnails, mobile menu, 3D card tilt.
+// Cart lines are keyed by product + variant/type, and store the variant photo,
+// so the selection drawer and the WhatsApp order show exactly what was picked.
 const ROOT = window.RIIKE_ROOT || "";
 const PRODUCTS = window.RIIKE_PRODUCTS || [];
+const SITE = "https://ayomide987.github.io/riike-allure/";
 const money = n => "₦" + n.toLocaleString("en-NG");
-const cart = new Map(JSON.parse(localStorage.getItem("riike-cart") || "[]"));
+const escHtml = s => String(s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// variants in products.js are {name, img}; tolerate plain strings too
+function variantList(p) {
+  return (p.variants || []).map(v =>
+    typeof v === "string" ? { name: v, img: p.img } : v);
+}
+function defaultVariant(p) {
+  const vs = variantList(p);
+  return vs.length ? vs[0] : { name: "", img: p.img };
+}
+function cartKey(id, variant) { return id + "::" + (variant || ""); }
+
+// Load cart, migrating old entries ([productId, qty]) to the new shape
+// ([key, {id, variant, img, qty}]) without crashing on bad data.
+function loadCart() {
+  let raw = [];
+  try { raw = JSON.parse(localStorage.getItem("riike-cart") || "[]"); } catch { raw = []; }
+  const map = new Map();
+  if (!Array.isArray(raw)) return map;
+  for (const entry of raw) {
+    if (!Array.isArray(entry) || entry.length < 2) continue;
+    const [k, v] = entry;
+    if (typeof v === "number") {           // old format: [id, qty]
+      const p = PRODUCTS.find(x => x.id === k);
+      if (!p || !(v > 0)) continue;
+      const d = defaultVariant(p);
+      map.set(cartKey(p.id, d.name), { id: p.id, variant: d.name, img: d.img, qty: v });
+    } else if (v && typeof v === "object" && v.id) {   // new format
+      const p = PRODUCTS.find(x => x.id === v.id);
+      if (!p || !(v.qty > 0)) continue;
+      const match = variantList(p).find(x => x.name === v.variant);
+      const variant = match ? match.name : (v.variant || "");
+      const img = v.img || (match ? match.img : p.img);
+      map.set(cartKey(p.id, variant), { id: p.id, variant, img, qty: v.qty });
+    }
+  }
+  return map;
+}
+const cart = loadCart();
 
 function saveCart() { localStorage.setItem("riike-cart", JSON.stringify([...cart])); }
 function cartList() {
-  return [...cart].map(([id, qty]) => ({ p: PRODUCTS.find(x => x.id === id), qty }))
-    .filter(x => x.p);
+  return [...cart].map(([key, item]) => ({
+    key, p: PRODUCTS.find(x => x.id === item.id),
+    variant: item.variant || "", img: item.img, qty: item.qty
+  })).filter(x => x.p);
+}
+function addToCart(id, variant, img) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return null;
+  if (variant === undefined || variant === null) {
+    const d = defaultVariant(p); variant = d.name; img = d.img;
+  }
+  if (!img) {
+    const match = variantList(p).find(x => x.name === variant);
+    img = match ? match.img : p.img;
+  }
+  const key = cartKey(id, variant);
+  const existing = cart.get(key);
+  if (existing) existing.qty += 1;
+  else cart.set(key, { id, variant, img, qty: 1 });
+  renderCart();
+  return { p, variant, img };
 }
 function renderCart() {
   const items = cartList();
   document.getElementById("cartCount").textContent = items.reduce((s, x) => s + x.qty, 0);
   const box = document.getElementById("cartItems");
-  box.innerHTML = items.length ? items.map(({ p, qty }) => `
+  box.innerHTML = items.length ? items.map(({ key, p, variant, img, qty }) => `
     <div class="cart-item">
-      <div><strong>${p.name}</strong><span>${p.price ? money(p.price) : "Price on request"}</span>
+      <img class="cart-thumb" src="${ROOT}${escHtml(img || p.img)}" alt="${escHtml(p.name)}${variant ? " - " + escHtml(variant) : ""}" loading="lazy">
+      <div class="cart-item-body">
+        <strong>${escHtml(p.name)}</strong>
+        ${variant ? `<span class="cart-variant">Type: ${escHtml(variant)}</span>` : ""}
+        <span>${p.price ? money(p.price) + " each" : "Price on request"}</span>
         <div class="qty">
-          <button data-dec="${p.id}" type="button" aria-label="Reduce ${p.name}">−</button><span>${qty}</span>
-          <button data-inc="${p.id}" type="button" aria-label="Increase ${p.name}">+</button>
+          <button data-dec="${encodeURIComponent(key)}" type="button" aria-label="Reduce ${escHtml(p.name)}${variant ? " " + escHtml(variant) : ""}">−</button><span>${qty}</span>
+          <button data-inc="${encodeURIComponent(key)}" type="button" aria-label="Increase ${escHtml(p.name)}${variant ? " " + escHtml(variant) : ""}">+</button>
         </div>
-        <button class="remove" data-remove="${p.id}" type="button">Remove</button>
+        <button class="remove" data-remove="${encodeURIComponent(key)}" type="button">Remove</button>
       </div>
-      <strong>${p.price ? money(p.price * qty) : "—"}</strong>
+      <strong class="cart-line-total">${p.price ? money(p.price * qty) : "—"}</strong>
     </div>`).join("")
     : `<p class="cart-empty">Your selection is empty.<br>Add a piece you love from the shop.</p>`;
   document.getElementById("cartTotal").textContent =
@@ -43,16 +109,30 @@ document.addEventListener("click", e => {
     dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]"),
     thumb = e.target.closest(".thumb");
   if (add) {
-    cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1); renderCart();
-    const p = PRODUCTS.find(x => x.id === add.dataset.add);
-    if (p) toast(p.name + " added to your selection");
+    // On a product page, capture the type the shopper picked. The main
+    // product button sits in .product-actions; related-product cards do not,
+    // so their Add buttons fall back to the first type, labelled in the cart.
+    let variant, img;
+    if (add.closest(".product-actions")) {
+      const chip = document.querySelector(".variant-chip.active");
+      if (chip) {
+        variant = chip.dataset.variant;
+        img = (chip.dataset.img || "").replace(/^(\.\.\/|\.\/)+/, "");
+      }
+    }
+    const added = addToCart(add.dataset.add, variant, img);
+    if (added) toast(added.p.name + (added.variant ? " (" + added.variant + ")" : "") +
+      " added to your selection");
   }
-  if (inc) { cart.set(inc.dataset.inc, cart.get(inc.dataset.inc) + 1); renderCart(); }
+  if (inc) {
+    const item = cart.get(decodeURIComponent(inc.dataset.inc));
+    if (item) { item.qty += 1; renderCart(); }
+  }
   if (dec) {
-    const id = dec.dataset.dec, q = cart.get(id) - 1;
-    q <= 0 ? cart.delete(id) : cart.set(id, q); renderCart();
+    const key = decodeURIComponent(dec.dataset.dec), item = cart.get(key);
+    if (item) { item.qty -= 1; if (item.qty <= 0) cart.delete(key); renderCart(); }
   }
-  if (rem) { cart.delete(rem.dataset.remove); renderCart(); }
+  if (rem) { cart.delete(decodeURIComponent(rem.dataset.remove)); renderCart(); }
   if (thumb) {
     const main = document.getElementById("mainImg");
     if (main) main.src = thumb.dataset.src;
@@ -74,8 +154,10 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") openDrawer(f
 function orderMessage() {
   const items = cartList();
   if (!items.length) return "Hello Riike Allure! I would love to order from your collection. Please share what is available. Thank you!";
-  const lines = items.map(({ p, qty }) =>
-    `• ${p.name} x${qty}${p.price ? " — " + money(p.price * qty) : " — please confirm price"}`);
+  const lines = items.map(({ p, variant, img, qty }) =>
+    `• ${p.name}${variant ? " - Type: " + variant : ""} x${qty}` +
+    `${p.price ? " — " + money(p.price * qty) : " — please confirm price"}\n` +
+    `  Photo: ${SITE}${img || p.img}`);
   const total = items.reduce((s, x) => s + (x.p.price || 0) * x.qty, 0);
   return `Hello Riike Allure! I would love to order:\n${lines.join("\n")}\nKnown total: ${money(total)}\nPlease confirm availability, delivery and payment. Thank you!`;
 }

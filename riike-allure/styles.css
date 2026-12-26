@@ -477,4 +477,14 @@ a.contact-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-
 .thumb img{object-fit:contain;background:#f8f1e6}
 .variant-chip img{object-fit:contain;background:#f8f1e6}
 @media (max-width:640px){.card-art{height:auto}.product-main img{height:auto;max-height:520px}}
+/* selection drawer: product photo + chosen type on every line */
+.cart-item{display:grid;grid-template-columns:76px 1fr auto;align-items:start}
+.cart-thumb{width:76px;height:92px;object-fit:contain;background:#f8f1e6;
+  border:1px solid var(--line);border-radius:14px;display:block}
+.cart-item-body{min-width:0}
+.cart-item .cart-variant{display:block;color:var(--burgundy);font-weight:600;
+  font-size:.92rem;letter-spacing:.02em;margin:.15rem 0}
+.cart-line-total{white-space:nowrap;color:var(--burgundy)}
+@media (max-width:480px){.cart-item{grid-template-columns:62px 1fr auto;gap:.8rem}
+  .cart-thumb{width:62px;height:76px}}
 /* /multipage */
