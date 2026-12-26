@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayomide987.github.io/riike-allure/sitemap.xml
