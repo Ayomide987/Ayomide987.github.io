@@ -237,3 +237,52 @@ if (window.matchMedia("(pointer:fine)").matches) {
     });
   }, true);
 }
+
+// Mobile autoplay: muted inline videos, play on load + when visible,
+// retry on first touch/click, tap-to-play overlay if the browser blocks it.
+(function () {
+  const videos = [...document.querySelectorAll("video[data-autoplay-video]")];
+  if (!videos.length) return;
+  function overlayFor(v) {
+    const wrap = v.closest(".about-video-wrap");
+    return wrap ? wrap.querySelector(".video-play-btn") : null;
+  }
+  function tryPlay(v) {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    const btn = overlayFor(v);
+    const p = v.play();
+    if (p && p.catch) {
+      p.then(() => { if (btn) btn.hidden = true; })
+       .catch(() => { if (btn) btn.hidden = false; });
+    }
+  }
+  videos.forEach(v => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    const btn = overlayFor(v);
+    if (btn) btn.addEventListener("click", () => { btn.hidden = true; tryPlay(v); });
+    v.addEventListener("playing", () => { if (btn) btn.hidden = true; });
+    v.addEventListener("canplay", () => tryPlay(v), { once: true });
+    tryPlay(v);
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) tryPlay(e.target);
+        else if (!e.target.paused) e.target.pause();
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(v => io.observe(v));
+  }
+  const retryAll = () => videos.forEach(tryPlay);
+  ["pointerdown", "touchstart", "click"].forEach(evt =>
+    document.addEventListener(evt, retryAll, { once: true, passive: true }));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) retryAll();
+  });
+})();
