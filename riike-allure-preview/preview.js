@@ -8,7 +8,7 @@
    box.innerHTML=ps.length?ps.map(p=>`<article class="card"><a class="card-art" href="products/${p.id}.html"><img src="https://riikeallure.com/${p.img}" alt="${p.name}"></a><div class="card-body"><h3><a href="products/${p.id}.html">${p.name}</a></h3><div class="card-row"><span class="price">₦${p.price.toLocaleString()}</span><span><button class="add" data-add="${p.id}">Quick add</button> <button class="add" data-wish="${p.id}">Remove</button></span></div></div></article>`).join(''):'<p>Your wishlist is empty. Tap the heart on any piece to save it here.</p>';}}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;let w=wish();const id=b.dataset.wish;w=w.includes(id)?w.filter(x=>x!==id):[...w,id];save(w);paint();});
  // shop filter views: ?filter=under5000|5000to7000|above7000|bestseller|new
- const f=new URLSearchParams(location.search).get('filter'); if(f)window.__riikeView=f;
+ const f=new URLSearchParams(location.search).get('filter'); if(f)window.__riikeView=f; if(f)window.__riikeView=f;
  if(f){document.querySelectorAll('.card[data-budget]').forEach(c=>{const show=c.dataset.budget===f||(c.dataset.tags||'').split(' ').includes(f);c.style.display=show?'':'none'});
   const h=document.querySelector('.page-hero h1');if(h)h.textContent={under5000:'Gifts under ₦5,000', '5000to7000':'Gifts ₦5,000 to ₦7,000',above7000:'Gifts above ₦7,000',bestseller:'Bestsellers',new:'New in'}[f]||h.textContent;}
  // recently viewed
@@ -18,6 +18,18 @@
  if(rb){let r=[];try{r=JSON.parse(localStorage.getItem('riike-recent')||'[]')}catch{} const cur=(location.pathname.match(/products\/([a-z-]+)\.html/)||[])[1];const ps=(window.RIIKE_PRODUCTS||[]).filter(p=>r.includes(p.id)&&p.id!==cur);
   if(!ps.length){const s=rb.closest('section');if(s)s.style.display='none';}
   rb.innerHTML=ps.length?ps.map(p=>`<article class="card"><a class="card-art" href="${location.pathname.includes('/products/')?'':'products/'}${p.id}.html"><img src="https://riikeallure.com/${p.img}" alt="${p.name}"></a><div class="card-body"><h3>${p.name}</h3><span class="price">₦${p.price.toLocaleString()}</span></div></article>`).join(''):'<p>Pieces you view will appear here.</p>';}
+
+ // product sharing: native sheet on mobile, copy link, WhatsApp fallback for card icon
+ async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{} ta.remove();return ok}}
+ document.addEventListener('click',async e=>{
+  const cp=e.target.closest('[data-share-copy]');
+  if(cp){const ok=await copyText(cp.dataset.shareCopy);const st=cp.closest('.share-row')?.querySelector('.share-status');if(st)st.textContent=ok?'Link copied.':'Copy this link: '+cp.dataset.shareCopy;return;}
+  const nb=e.target.closest('[data-share-native]');if(!nb)return;
+  const data={title:nb.dataset.shareTitle,text:nb.dataset.shareText,url:nb.dataset.shareUrl};
+  if(navigator.share){try{await navigator.share(data)}catch{}}
+  else if(nb.dataset.shareWa){window.open(nb.dataset.shareWa,'_blank','noopener')}
+  else{const ok=await copyText(data.url);const st=nb.closest('.share-row')?.querySelector('.share-status');if(st)st.textContent=ok?'Link copied.':'Copy this link: '+data.url;}
+ });
  paint();
  // sticky buy follows chosen variant + photo
  const sb=document.querySelector('.sticky-buy a');
