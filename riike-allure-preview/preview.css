@@ -236,3 +236,22 @@ html,body{overflow-x:hidden}
  .help-media-caption strong{font-size:1.3rem}
 }
 
+/* owner 29 Dec: centralize wishlist empty state + footer brand block */
+.wishlist-section{text-align:center}
+.wishlist-section #wishlistItems{justify-content:center}
+.wishlist-empty{flex:0 1 36rem;max-width:36rem;margin:0 auto;text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:28px;padding:clamp(2rem,5vw,3.2rem) clamp(1.4rem,4vw,2.6rem)}
+.wishlist-empty .wish-heart{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 1.1rem;border-radius:50%;background:var(--gold-pale);border:1px solid var(--line);color:var(--burgundy);font-size:2rem;line-height:1}
+.wishlist-empty h2{margin:0 0 .6rem}
+.wishlist-empty p{margin:0 auto 1.6rem;max-width:28rem;color:#5c4448;line-height:1.65}
+.wishlist-continue{text-align:center;margin-top:2rem}
+.wishlist-suggest{margin-top:clamp(2.4rem,5vw,3.6rem);text-align:center}
+.wishlist-suggest .grid{justify-content:center}
+.footer-brand-col{text-align:center}
+.footer-brand-col .footer-brand-link{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.9rem}
+.footer-brand-col .footer-line{margin-left:auto;margin-right:auto;text-align:center}
+.footer-brand-col .footer-contact-btns{justify-content:center}
+@media(max-width:640px){
+ .footer-brand-col{grid-column:1/-1}
+ .footer-bottom{align-items:center;text-align:center}
+}
+
