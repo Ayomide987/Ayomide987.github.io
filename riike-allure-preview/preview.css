@@ -255,13 +255,18 @@ html,body{overflow-x:hidden}
  .footer-bottom{align-items:center;text-align:center}
 }
 
-/* owner 29 Dec: buy options in selection drawer + product page */
+/* owner correction 29 Dec: Buy with = suggested products in drawer; WhatsApp only */
 .drawer-foot .btn{margin-top:.6rem}
-.drawer-foot .buy-label{margin:.9rem 0 .1rem;text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;color:var(--burgundy);font-weight:700}
-.btn-instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d 55%,#fcb045);color:#fff;border:0}
-.btn-instagram:hover{filter:brightness(1.06)}
-.buy-options{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.2rem 0 .6rem}
-.buy-options .buy-label{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--burgundy);font-weight:700}
-.buy-options .btn{padding:.72rem 1.15rem}
-.buy-note{flex-basis:100%;font-size:.88rem;color:var(--burgundy);margin:0}
+.buy-with{margin:1rem 0 .4rem;padding-top:1rem;border-top:1px solid rgba(91,30,45,.14)}
+.buy-with h3{margin:0 0 .15rem;font-size:1.05rem;color:var(--burgundy)}
+.buy-with p{margin:0 0 .7rem;font-size:.86rem;opacity:.8}
+.buy-with-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.buy-with-card{display:flex;flex-direction:column;background:#fffaf3;border:1px solid rgba(91,30,45,.12);border-radius:14px;overflow:hidden;text-align:center}
+.buy-with-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f7ead9}
+.buy-with-card .bw-body{padding:.55rem .5rem .65rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.buy-with-card strong{font-size:.86rem;line-height:1.25;color:var(--burgundy)}
+.buy-with-card span{font-size:.84rem}
+.buy-with-card button{margin-top:auto;border:0;border-radius:999px;padding:.5rem .7rem;background:var(--burgundy);color:#fff;font:inherit;font-size:.8rem;cursor:pointer}
+.buy-with-card button:hover{filter:brightness(1.12)}
+
 

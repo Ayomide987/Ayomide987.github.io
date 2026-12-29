@@ -161,7 +161,7 @@ function orderMessage() {
   const total = items.reduce((s, x) => s + (x.p.price || 0) * x.qty, 0);
   return `Hello Riike Allure! I would love to order:\n${lines.join("\n")}\nKnown total: ${money(total)}\nPlease confirm availability, delivery and payment. Thank you!`;
 }
-document.getElementById("copyOrder").addEventListener("click", async () => {
+document.getElementById("copyOrder")?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(orderMessage());
     document.getElementById("copyNote").textContent =

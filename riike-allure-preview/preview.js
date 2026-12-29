@@ -31,29 +31,24 @@
   else{const ok=await copyText(data.url);const st=nb.closest('.share-row')?.querySelector('.share-status');if(st)st.textContent=ok?'Link copied.':'Copy this link: '+data.url;}
  });
 
- // buy options: Instagram DM (copy order first) + share selection; no card checkout
- async function buyViaInstagram(msg,noteEl){
-   const w=window.open('about:blank','_blank');
-   const ok=await copyText(msg);
-   if(noteEl)noteEl.textContent=ok?'Order copied. Opening Instagram DM to @riike_allure — paste it there to buy.':'Opening Instagram DM to @riike_allure. Copy this order: '+msg;
-   if(w){w.opener=null;w.location='https://ig.me/m/riike_allure';}
-   else window.open('https://ig.me/m/riike_allure','_blank','noopener');
+ // Buy with: suggested products that complete the look, inside the drawer.
+ // WhatsApp stays the only order button in the drawer.
+ function renderBuyWith(){
+   const box=document.getElementById('buyWithItems'); if(!box) return;
+   const all=window.RIIKE_PRODUCTS||[];
+   let cartIds=[]; try{cartIds=(JSON.parse(localStorage.getItem('riike-cart')||'[]')||[]).map(x=>Array.isArray(x)?x[0]:(x[1]?.id||x.id)).filter(Boolean)}catch{}
+   const inCart=all.filter(p=>cartIds.includes(p.id));
+   const cats=[...new Set(inCart.map(p=>p.cat))];
+   const best=['cairo-bloom','clover-bangle','charm-heart-necklace','tropical','pearl-heart-necklace','wave-bangle'];
+   const scored=all.filter(p=>!cartIds.includes(p.id)).map(p=>({p,s:(cats.length&&!cats.includes(p.cat)?2:0)+(best.includes(p.id)?1:0)})).sort((a,b)=>b.s-a.s);
+   const picks=scored.slice(0,4).map(x=>x.p);
+   const root=(window.RIIKE_ROOT||'');
+   box.innerHTML=picks.map(p=>`<article class="buy-with-card"><a href="${root}products/${p.id}.html"><img src="https://riikeallure.com/${p.img}" alt="${p.name}" loading="lazy"></a><div class="bw-body"><strong>${p.name}</strong><span>\u20a6${p.price.toLocaleString()}</span><button type="button" data-add="${p.id}">Add to selection</button></div></article>`).join('');
+   const wrap=document.getElementById('buyWith'); if(wrap) wrap.style.display=picks.length?'':'none';
  }
- const igBtn=document.getElementById('buyInstagram');
- if(igBtn)igBtn.addEventListener('click',()=>buyViaInstagram(window.orderMessage?orderMessage():'Hello Riike Allure! I would love to order.',document.getElementById('copyNote')));
- const shareSel=document.getElementById('shareSelection');
- if(shareSel)shareSel.addEventListener('click',async()=>{
-   const msg=window.orderMessage?orderMessage():'';
-   if(navigator.share){try{await navigator.share({title:'My Riike Allure selection',text:msg})}catch{}}
-   else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
- });
- document.querySelectorAll('[data-buy-instagram]').forEach(b=>b.addEventListener('click',()=>{
-   const chip=document.querySelector('.variant-chip.active');
-   const img=chip?.dataset.img||document.querySelector('.gallery-main img')?.getAttribute('src')||'';
-   const photo=img.startsWith('http')?img:'https://riikeallure.com/'+img.replace(/^\.\//,'').replace(/^\.\.\//,'');
-   const msg='Hello Riike Allure! I would love to order the '+b.dataset.buyInstagram+(chip?' - Type: '+chip.dataset.variant:'')+' ('+b.dataset.price+'). Photo: '+photo+' Please confirm availability, delivery and payment. Thank you!';
-   buyViaInstagram(msg,b.closest('.buy-options')?.querySelector('.buy-note'));
- }));
+ renderBuyWith();
+ const cartBox=document.getElementById('cartItems');
+ if(cartBox) new MutationObserver(()=>renderBuyWith()).observe(cartBox,{childList:true,subtree:true});
  paint();
  // sticky buy follows chosen variant + photo
  const sb=document.querySelector('.sticky-buy a');
