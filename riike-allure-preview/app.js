@@ -191,7 +191,7 @@ if (grid) {
   function apply() {
     const q = (searchEl.value || "").trim().toLowerCase();
     let shown = cards.filter(c =>
-      (filter === "all" || c.dataset.cat === filter) &&
+      (filter === "all" || c.dataset.cat === filter) && (!window.__riikeView || c.dataset.budget===window.__riikeView || (c.dataset.tags||"").split(" ").includes(window.__riikeView)) &&
       (!q || c.textContent.toLowerCase().includes(q)));
     if (sortEl.value === "low") shown.sort((a, b) => (a.dataset.price || 1e9) - (b.dataset.price || 1e9));
     if (sortEl.value === "high") shown.sort((a, b) => (b.dataset.price || -1) - (a.dataset.price || -1));

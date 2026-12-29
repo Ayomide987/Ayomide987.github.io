@@ -1,7 +1,7 @@
 
 .announce{background:var(--burgundy-deep);color:var(--gold-light);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
 .mega{position:relative}.mega-panel{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--ivory);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0 0 20px 20px;box-shadow:0 30px 60px rgba(61,17,29,.22);padding:1.6rem 2rem;grid-template-columns:repeat(4,minmax(150px,1fr));gap:2rem;z-index:60;text-align:left}
-.mega:hover .mega-panel,.mega:focus-within .mega-panel{display:grid}
+.mega:hover .mega-panel,.mega:focus-within .mega-panel,body.mega-open .mega-panel{display:grid}
 .mega-panel h4{margin:0 0 .7rem;color:var(--burgundy);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem}
 .mega-panel a{display:block;padding:.32rem 0;color:#5c4448!important;text-decoration:none}
 .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:78rem;margin:0 auto;padding:1.4rem clamp(1.4rem,4vw,3rem)}
@@ -17,6 +17,12 @@
 .budget-tile strong,.why-card h3{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--ivory);display:block}
 .circle{background:var(--gold-pale);border:1px solid var(--line);border-radius:28px;padding:clamp(2rem,5vw,3.5rem);text-align:center;margin:0 clamp(1.4rem,4vw,3rem)}
 .accordions{max-width:58rem;margin:0 auto}.accordions details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+/* owner 29 Dec: product page blank gap - stacked .section padding (7rem+7rem) */
+.product-section{padding-bottom:1.2rem!important}
+.product-section+.section{padding-top:1.2rem!important;padding-bottom:2rem!important}
+.product-section+.section+.section{padding-top:2rem!important;padding-bottom:2rem!important}
+.product-section+.section+.section+.section{padding-top:2rem!important}
+@media(max-width:760px){.product-section{padding-bottom:.8rem!important}.product-section+.section{padding-top:.8rem!important;padding-bottom:1.4rem!important}body:has(.sticky-buy){padding-bottom:4.6rem}}
 .accordions summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.55rem;color:var(--burgundy)}
 .sticky-buy{display:none}
 @media(max-width:760px){.trust-row{grid-template-columns:1fr 1fr}.budget-grid,.why-grid{grid-template-columns:1fr}
@@ -47,4 +53,27 @@ body{padding-bottom:0}.wa-float{bottom:5.2rem}}
  .ring-stage{height:255px!important}.ring{width:112px!important;height:152px!important}
  .card-body{padding:.65rem .7rem .8rem}.card h3{font-size:.95rem}
 }
+
+/* audit 29 Dec v3: smaller cards, overflow, a11y, mobile header */
+html,body{overflow-x:hidden}
+.card-art{height:auto!important}
+.collections.three,.collections.five{max-width:54rem}
+.collection{max-height:290px;aspect-ratio:1/1}
+.grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
+.rail .card{min-width:172px;max-width:172px}
+.hero-media{min-height:470px}.featured-media img{min-height:340px}
+.section{padding-top:clamp(2.2rem,5vw,3.6rem);padding-bottom:clamp(2.2rem,5vw,3.6rem)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.filter,.add,.wish-btn{min-height:44px}
+.announce{text-align:center;padding:.55rem 1rem;line-height:1.5}
+.mega-panel a{min-height:36px}
+@media(max-width:760px){
+ .collection{max-height:170px}.hero-media{min-height:370px}.featured-media img{min-height:260px}
+ .rail .card{min-width:146px;max-width:146px}
+ .nav-wa{display:none}.brand-sub{display:none}
+ body.has-sticky{padding-bottom:76px}
+ .trust-row div{padding:.85rem}.budget-tile,.why-card{padding:1.3rem}
+ .sticky-buy strong{font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){.ring{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
 
