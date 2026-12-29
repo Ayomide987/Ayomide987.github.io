@@ -11,7 +11,7 @@
 .card{position:relative}.wish-btn{position:absolute;right:.8rem;top:.8rem;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,240,.94);color:var(--burgundy);font-size:1.25rem;cursor:pointer}
 .wish-btn.active{background:var(--burgundy);color:var(--gold-light)}
 .rail{display:flex;gap:1.2rem;overflow-x:auto;padding:.4rem .2rem 1.2rem;scroll-snap-type:x mandatory}
-.rail .card{min-width:260px;max-width:260px;scroll-snap-align:start}
+.rail .card{min-width:198px;max-width:198px;scroll-snap-align:start}
 .budget-grid,.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .budget-tile,.why-card{background:linear-gradient(160deg,var(--burgundy),var(--burgundy-deep));color:#ecdcc8;border-radius:24px;padding:2rem;text-decoration:none}
 .budget-tile strong,.why-card h3{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--ivory);display:block}
@@ -24,3 +24,27 @@
 .sticky-buy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(255,250,240,.97);border-top:1px solid var(--line);padding:.7rem 1rem;gap:1rem;align-items:center;justify-content:space-between}
 .sticky-buy a{background:var(--burgundy);color:var(--gold-light);padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:600}
 body{padding-bottom:0}.wa-float{bottom:5.2rem}}
+/* owner 29 Dec: cards too big, compact preview */
+.collections.three,.collections.five{max-width:62rem;margin:0 auto;gap:1rem}
+.collection{aspect-ratio:4/5;max-height:380px}
+.collection img{object-fit:contain}
+.collection-label{padding:.55rem .9rem!important;font-size:.78rem!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:1rem}
+.card-art{aspect-ratio:4/5}
+.card-body{padding:.85rem .95rem 1rem}
+.card h3{font-size:1.08rem;margin:.1rem 0 .35rem}
+.card p{font-size:.86rem;line-height:1.45}
+.ring-stage{height:340px!important}
+.ring{width:158px!important;height:212px!important}
+.ring figure{aspect-ratio:3/4}
+.ring figcaption{padding:.8rem .4rem .45rem;font-size:.66rem}
+@media(max-width:760px){
+ .collections.three{grid-template-columns:repeat(3,1fr);gap:.6rem}
+ .collection{max-height:210px;border-radius:14px}
+ .collection-label{font-size:.62rem!important;padding:.35rem .5rem!important;letter-spacing:.08em}
+ .grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+ .rail .card{min-width:158px;max-width:158px}
+ .ring-stage{height:255px!important}.ring{width:112px!important;height:152px!important}
+ .card-body{padding:.65rem .7rem .8rem}.card h3{font-size:.95rem}
+}
+
