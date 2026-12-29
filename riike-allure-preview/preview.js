@@ -8,7 +8,7 @@
    box.innerHTML=ps.length?ps.map(p=>`<article class="card"><a class="card-art" href="products/${p.id}.html"><img src="https://riikeallure.com/${p.img}" alt="${p.name}">${p.next?`<img class="card-img-next" src="https://riikeallure.com/${p.next}" alt="" aria-hidden="true" loading="lazy">`:''}</a><div class="card-body"><h3><a href="products/${p.id}.html">${p.name}</a></h3><div class="card-row"><span class="price">₦${p.price.toLocaleString()}</span><span><button class="add" data-add="${p.id}">Quick add</button> <button class="add" data-wish="${p.id}">Remove</button></span></div></div></article>`).join(''):'<p>Your wishlist is empty. Tap the heart on any piece to save it here.</p>';}}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;let w=wish();const id=b.dataset.wish;w=w.includes(id)?w.filter(x=>x!==id):[...w,id];save(w);paint();});
  // shop filter views: ?filter=under5000|5000to7000|above7000|bestseller|new
- const f=new URLSearchParams(location.search).get('filter'); if(f)window.__riikeView=f; if(f)window.__riikeView=f;
+ const f=new URLSearchParams(location.search).get('filter'); if(f)window.__riikeView=f; if(f)window.__riikeView=f; if(f)window.__riikeView=f;
  if(f){document.querySelectorAll('.card[data-budget]').forEach(c=>{const show=c.dataset.budget===f||(c.dataset.tags||'').split(' ').includes(f);c.style.display=show?'':'none'});
   const h=document.querySelector('.page-hero h1');if(h)h.textContent={under5000:'Gifts under ₦5,000', '5000to7000':'Gifts ₦5,000 to ₦7,000',above7000:'Gifts above ₦7,000',bestseller:'Bestsellers',new:'New in'}[f]||h.textContent;}
  // recently viewed
