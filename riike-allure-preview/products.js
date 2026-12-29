@@ -14,7 +14,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Silver",
     "img": "assets/silver-wave-bangle.jpg"
    }
-  ]
+  ],
+  "next": "assets/silver-wave-bangle.jpg"
  },
  {
   "id": "clover-bangle",
@@ -35,7 +36,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Red",
     "img": "assets/clover-bangles-row.jpg"
    }
-  ]
+  ],
+  "next": "assets/clover-bangles-colours.jpg"
  },
  {
   "id": "filigree-bangle",
@@ -52,7 +54,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Silver",
     "img": "assets/silver-filigree-bangle.jpg"
    }
-  ]
+  ],
+  "next": "assets/silver-filigree-bangle.jpg"
  },
  {
   "id": "enamel-bangles",
@@ -77,7 +80,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "necklaces",
   "price": 3500,
   "img": "assets/heart-link-necklace-close.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/heart-link.jpg"
  },
  {
   "id": "charm-heart-necklace",
@@ -98,7 +102,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Variant 3",
     "img": "assets/sun-heart-charm-necklace.jpg"
    }
-  ]
+  ],
+  "next": "assets/charm-heart-necklace-close.jpg"
  },
  {
   "id": "pearl-heart-necklace",
@@ -106,7 +111,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "necklaces",
   "price": 7000,
   "img": "assets/pearl-heart-necklace.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/pearl-heart-necklace-close.jpg"
  },
  {
   "id": "pearl-chain-necklace",
@@ -114,7 +120,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "necklaces",
   "price": 7500,
   "img": "assets/pearl-chain-layered-necklace.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/pearl-chain-necklace-hanging.jpg"
  },
  {
   "id": "layered-hearts-necklace",
@@ -122,7 +129,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "necklaces",
   "price": 7500,
   "img": "assets/layered-hearts-necklace.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/love-layered-necklace.jpg"
  },
  {
   "id": "gold-bead-heart-necklace",
@@ -130,7 +138,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "necklaces",
   "price": 3500,
   "img": "assets/gold-bead-heart-necklaces.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/ball-dainty-necklace-2.jpg"
  },
  {
   "id": "flower-pearl-set",
@@ -138,7 +147,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "sets",
   "price": 5500,
   "img": "assets/gold-flower-pearl-set.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/gold-flower-pearl-earrings.jpg"
  },
  {
   "id": "shell-pearl-set",
@@ -146,7 +156,8 @@ window.RIIKE_PRODUCTS = [
   "cat": "sets",
   "price": 5500,
   "img": "assets/shell-pearl-set.jpg",
-  "variants": []
+  "variants": [],
+  "next": "assets/shell-pearl-earrings.jpg"
  },
  {
   "id": "cairo-bloom",
@@ -171,7 +182,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Spiral Petal",
     "img": "assets/cairo-set-spiral-petal.jpg"
    }
-  ]
+  ],
+  "next": "assets/molten-heart-set.jpg"
  },
  {
   "id": "tropical",
@@ -196,7 +208,8 @@ window.RIIKE_PRODUCTS = [
     "name": "Butterfly",
     "img": "assets/gold-butterfly-set.jpg"
    }
-  ]
+  ],
+  "next": "assets/textured-flower-earrings.jpg"
  },
  {
   "id": "pink-flower-set",
@@ -213,6 +226,7 @@ window.RIIKE_PRODUCTS = [
     "name": "Little Bloom",
     "img": "assets/tritone-flower-set.jpg"
    }
-  ]
+  ],
+  "next": "assets/tritone-flower-set.jpg"
  }
 ];
