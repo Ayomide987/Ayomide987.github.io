@@ -168,3 +168,6 @@ html,body{overflow-x:hidden}
 .share-card-btn{position:absolute;right:.7rem;top:3.9rem;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,240,.94);color:var(--burgundy);font-size:1.05rem;cursor:pointer}
 @media(max-width:760px){.share-btn{padding:.5rem .75rem;font-size:.82rem}}
 
+
+.page-hero.shop-hero{padding-bottom:.4rem}
+.page-hero.shop-hero h1{margin-bottom:.2rem}
