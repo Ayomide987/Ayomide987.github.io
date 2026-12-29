@@ -30,6 +30,30 @@
   else if(nb.dataset.shareWa){window.open(nb.dataset.shareWa,'_blank','noopener')}
   else{const ok=await copyText(data.url);const st=nb.closest('.share-row')?.querySelector('.share-status');if(st)st.textContent=ok?'Link copied.':'Copy this link: '+data.url;}
  });
+
+ // buy options: Instagram DM (copy order first) + share selection; no card checkout
+ async function buyViaInstagram(msg,noteEl){
+   const w=window.open('about:blank','_blank');
+   const ok=await copyText(msg);
+   if(noteEl)noteEl.textContent=ok?'Order copied. Opening Instagram DM to @riike_allure — paste it there to buy.':'Opening Instagram DM to @riike_allure. Copy this order: '+msg;
+   if(w){w.opener=null;w.location='https://ig.me/m/riike_allure';}
+   else window.open('https://ig.me/m/riike_allure','_blank','noopener');
+ }
+ const igBtn=document.getElementById('buyInstagram');
+ if(igBtn)igBtn.addEventListener('click',()=>buyViaInstagram(window.orderMessage?orderMessage():'Hello Riike Allure! I would love to order.',document.getElementById('copyNote')));
+ const shareSel=document.getElementById('shareSelection');
+ if(shareSel)shareSel.addEventListener('click',async()=>{
+   const msg=window.orderMessage?orderMessage():'';
+   if(navigator.share){try{await navigator.share({title:'My Riike Allure selection',text:msg})}catch{}}
+   else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+ });
+ document.querySelectorAll('[data-buy-instagram]').forEach(b=>b.addEventListener('click',()=>{
+   const chip=document.querySelector('.variant-chip.active');
+   const img=chip?.dataset.img||document.querySelector('.gallery-main img')?.getAttribute('src')||'';
+   const photo=img.startsWith('http')?img:'https://riikeallure.com/'+img.replace(/^\.\//,'').replace(/^\.\.\//,'');
+   const msg='Hello Riike Allure! I would love to order the '+b.dataset.buyInstagram+(chip?' - Type: '+chip.dataset.variant:'')+' ('+b.dataset.price+'). Photo: '+photo+' Please confirm availability, delivery and payment. Thank you!';
+   buyViaInstagram(msg,b.closest('.buy-options')?.querySelector('.buy-note'));
+ }));
  paint();
  // sticky buy follows chosen variant + photo
  const sb=document.querySelector('.sticky-buy a');

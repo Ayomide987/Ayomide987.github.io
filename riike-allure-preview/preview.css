@@ -255,3 +255,13 @@ html,body{overflow-x:hidden}
  .footer-bottom{align-items:center;text-align:center}
 }
 
+/* owner 29 Dec: buy options in selection drawer + product page */
+.drawer-foot .btn{margin-top:.6rem}
+.drawer-foot .buy-label{margin:.9rem 0 .1rem;text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;color:var(--burgundy);font-weight:700}
+.btn-instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d 55%,#fcb045);color:#fff;border:0}
+.btn-instagram:hover{filter:brightness(1.06)}
+.buy-options{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.2rem 0 .6rem}
+.buy-options .buy-label{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--burgundy);font-weight:700}
+.buy-options .btn{padding:.72rem 1.15rem}
+.buy-note{flex-basis:100%;font-size:.88rem;color:var(--burgundy);margin:0}
+
