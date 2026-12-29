@@ -77,3 +77,19 @@ html,body{overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){.ring{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
 
+/* owner 29 Dec: grids centred + balanced by count (complete look, related, collections, shop filtered, bestsellers, gifts) */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:1.1rem}
+.grid>.card{flex:1 1 210px;max-width:292px;min-width:0}
+.grid>p{flex:0 1 34rem;text-align:center;margin:0 auto}
+.rail{justify-content:safe center}
+.collections,.budget-grid,.why-grid{justify-content:center;justify-items:center}
+.collections>*{width:100%}
+.budget-grid>*,.why-grid>*{width:100%;max-width:26rem}
+@media(max-width:980px){.grid>.card{flex-basis:190px;max-width:calc((100% - 2.2rem)/3)}}
+@media(max-width:760px){
+ .grid{gap:.7rem}
+ .grid>.card{flex:0 1 calc(50% - .35rem);max-width:calc(50% - .35rem)}
+ .grid>.card:only-child{flex-basis:min(78vw,300px);max-width:min(78vw,300px)}
+ .collections.three{grid-template-columns:repeat(3,1fr)}
+}
+
